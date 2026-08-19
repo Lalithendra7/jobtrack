@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>JobTrack - Job Application Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+
+    <!-- =========================
+         AUTHENTICATION
+    ========================== -->
+
+    <section id="authSection" class="auth-page">
+
+        <div class="auth-card">
+
+            <div class="brand-center">
+
+                <div class="brand-icon">
+                    JT
+                </div>
+
+                <h1>
+                    JobTrack
+                </h1>
+
+            </div>
+
+
+            <h2 id="authTitle">
+                Login
+            </h2>
+
+            <p id="authSubtitle">
+                Login to access your job application tracker.
+            </p>
+
+
+            <form id="authForm">
+
+                <div class="input-group">
+
+                    <label for="authEmail">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="authEmail"
+                        placeholder="you@example.com"
+                        required>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="authPassword">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="authPassword"
+                        placeholder="Enter your password"
+                        minlength="6"
+                        required>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="primary-button full-width"
+                    id="authButton">
+
+                    Login
+
+                </button>
+
+            </form>
+
+
+            <p
+                id="authMessage"
+                class="auth-message">
+            </p>
+
+
+            <button
+                type="button"
+                id="toggleAuth"
+                class="text-button">
+
+                Don't have an account? Sign Up
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         MAIN APPLICATION
+    ========================== -->
+
+    <div
+        id="appContainer"
+        class="app-shell">
+
+
+        <!-- =========================
+             SIDEBAR
+        ========================== -->
+
+        <aside class="sidebar">
+
+
+            <div class="sidebar-brand">
+
+                <div class="brand-icon">
+                    JT
+                </div>
+
+                <div>
+
+                    <h2>
+                        JobTrack
+                    </h2>
+
+                    <span>
+                        Career Dashboard
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+
+                <button
+                    class="nav-item active"
+                    data-page="dashboardPage">
+
+                    <span class="nav-icon">
+                        ⌂
+                    </span>
+
+                    Dashboard
+
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="applicationsPage">
+
+                    <span class="nav-icon">
+                        ▣
+                    </span>
+
+                    Applications
+
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="analyticsPage">
+
+                    <span class="nav-icon">
+                        ◫
+                    </span>
+
+                    Analytics
+
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="settingsPage">
+
+                    <span class="nav-icon">
+                        ⚙
+                    </span>
+
+                    Settings
+
+                </button>
+
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+
+                <div class="sidebar-user">
+
+                    <div class="user-avatar">
+                        U
+                    </div>
+
+
+                    <div class="user-info">
+
+                        <strong id="sidebarUserEmail">
+                            User
+                        </strong>
+
+                        <span>
+                            Account
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="logoutButton"
+                    class="logout-button">
+
+                    ⇥ Logout
+
+                </button>
+
+            </div>
+
+
+        </aside>
+
+
+
+        <!-- =========================
+             MAIN CONTENT
+        ========================== -->
+
+        <main class="main-content">
+
+
+            <!-- TOP BAR -->
+
+            <header class="topbar">
+
+
+                <div>
+
+                    <p class="page-label">
+                        Career Management
+                    </p>
+
+                    <h1 id="pageTitle">
+                        Dashboard
+                    </h1>
+
+                </div>
+
+
+                <div class="topbar-actions">
+
+
+                    <button
+                        id="themeToggle"
+                        class="icon-button"
+                        title="Toggle theme">
+
+                        ☀
+
+                    </button>
+
+
+                    <div class="topbar-user">
+
+                        <div class="user-avatar small">
+                            U
+                        </div>
+
+
+                        <div>
+
+                            <strong id="topbarUserEmail">
+                                User
+                            </strong>
+
+                            <span>
+                                Logged in
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </header>
+
+
+
+            <!-- =========================
+                 DASHBOARD PAGE
+            ========================== -->
+
+            <section
+                id="dashboardPage"
+                class="page active-page">
+
+
+                <div class="welcome-card">
+
+
+                    <div>
+
+                        <p class="eyebrow">
+                            YOUR JOB SEARCH
+                        </p>
+
+                        <h2>
+                            Welcome back 👋
+                        </h2>
+
+                        <p>
+                            Keep your applications organized,
+                            track your progress, and stay on top
+                            of every opportunity.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="primary-button"
+                        data-go-page="applicationsPage">
+
+                        + Add Application
+
+                    </button>
+
+
+                </div>
+
+
+
+                <!-- STATS -->
+
+                <div class="stats-grid">
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon blue">
+                            ◎
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Total Applications
+                            </span>
+
+                            <strong id="totalApplications">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon purple">
+                            ◌
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Applications Sent
+                            </span>
+
+                            <strong id="appliedCount">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon orange">
+                            ◷
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Interviews
+                            </span>
+
+                            <strong id="interviewCount">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon green">
+                            ✓
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Selected
+                            </span>
+
+                            <strong id="selectedCount">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- LOWER DASHBOARD -->
+
+                <div class="dashboard-grid">
+
+
+                    <div class="panel recent-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Recent Applications
+                                </h3>
+
+                                <p>
+                                    Your latest job applications
+                                </p>
+
+                            </div>
+
+
+                            <button
+                                class="text-link"
+                                data-go-page="applicationsPage">
+
+                                View all
+
+                            </button>
+
+                        </div>
+
+
+                        <div id="recentApplications">
+
+                            <div class="empty-state">
+                                No applications yet.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="panel progress-panel">
+
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Application Overview
+                                </h3>
+
+                                <p>
+                                    Your current progress
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="overview-stat">
+
+
+                            <div class="overview-label">
+
+                                <span>
+                                    Applied
+                                </span>
+
+                                <strong id="overviewApplied">
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                            <div class="progress-track">
+
+                                <div
+                                    id="appliedProgress"
+                                    class="progress-bar blue-bar">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="overview-stat">
+
+
+                            <div class="overview-label">
+
+                                <span>
+                                    Interviews
+                                </span>
+
+                                <strong id="overviewInterview">
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                            <div class="progress-track">
+
+                                <div
+                                    id="interviewProgress"
+                                    class="progress-bar orange-bar">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="overview-stat">
+
+
+                            <div class="overview-label">
+
+                                <span>
+                                    Selected
+                                </span>
+
+                                <strong id="overviewSelected">
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                            <div class="progress-track">
+
+                                <div
+                                    id="selectedProgress"
+                                    class="progress-bar green-bar">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="success-box">
+
+                            <span>
+                                Success Rate
+                            </span>
+
+                            <strong id="successRate">
+                                0%
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =========================
+                 APPLICATIONS PAGE
+            ========================== -->
+
+            <section
+                id="applicationsPage"
+                class="page">
+
+
+                <div class="page-heading">
+
+
+                    <div>
+
+                        <p class="eyebrow">
+                            MANAGEMENT
+                        </p>
+
+                        <h2>
+                            Your Applications
+                        </h2>
+
+                        <p>
+                            Add, update, search and manage
+                            your job applications.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="primary-button"
+                        id="scrollToFormButton">
+
+                        + Add Application
+
+                    </button>
+
+
+                </div>
+
+
+
+                <!-- ADD FORM -->
+
+                <div
+                    id="applicationFormPanel"
+                    class="panel form-panel">
+
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h3>
+                                Add Job Application
+                            </h3>
+
+                            <p>
+                                Keep track of a new opportunity.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <form id="applicationForm">
+
+
+                        <div class="form-grid">
+
+
+                            <div class="input-group">
+
+                                <label for="company">
+                                    Company Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="company"
+                                    placeholder="e.g. Google"
+                                    required>
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label for="role">
+                                    Job Role
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="role"
+                                    placeholder="e.g. Software Engineer"
+                                    required>
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label for="date">
+                                    Application Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="date"
+                                    required>
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label for="status">
+                                    Status
+                                </label>
+
+                                <select id="status">
+
+                                    <option value="Applied">
+                                        Applied
+                                    </option>
+
+                                    <option value="Interview">
+                                        Interview
+                                    </option>
+
+                                    <option value="Selected">
+                                        Selected
+                                    </option>
+
+                                    <option value="Rejected">
+                                        Rejected
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="input-group full-field">
+
+                                <label for="notes">
+                                    Notes
+                                </label>
+
+                                <textarea
+                                    id="notes"
+                                    rows="4"
+                                    placeholder="Add interview details, follow-up dates, recruiter notes, etc."></textarea>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+
+                            <button
+                                type="button"
+                                id="cancelEditButton"
+                                class="secondary-button hidden">
+
+                                Cancel Edit
+
+                            </button>
+
+
+                            <button
+                                type="submit"
+                                class="primary-button">
+
+                                Add Application
+
+                            </button>
+
+
+                        </div>
+
+
+                    </form>
+
+
+                </div>
+
+
+
+                <!-- APPLICATION LIST -->
+
+                <div class="panel">
+
+
+                    <div class="panel-header application-toolbar">
+
+
+                        <div>
+
+                            <h3>
+                                All Applications
+                            </h3>
+
+                            <p id="applicationCountLabel">
+                                0 applications
+                            </p>
+
+                        </div>
+
+
+                        <div class="toolbar-controls">
+
+
+                            <input
+                                type="text"
+                                id="searchInput"
+                                placeholder="Search company or role...">
+
+
+                            <select id="filterStatus">
+
+                                <option value="All">
+                                    All Statuses
+                                </option>
+
+                                <option value="Applied">
+                                    Applied
+                                </option>
+
+                                <option value="Interview">
+                                    Interview
+                                </option>
+
+                                <option value="Selected">
+                                    Selected
+                                </option>
+
+                                <option value="Rejected">
+                                    Rejected
+                                </option>
+
+                            </select>
+
+
+                            <select id="sortApplications">
+
+                                <option value="newest">
+                                    Newest First
+                                </option>
+
+                                <option value="oldest">
+                                    Oldest First
+                                </option>
+
+                            </select>
+
+
+                            <button
+                                id="exportCSV"
+                                class="secondary-button">
+
+                                Export CSV
+
+                            </button>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div id="applicationList"></div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =========================
+                 ANALYTICS PAGE
+            ========================== -->
+
+            <section
+                id="analyticsPage"
+                class="page">
+
+
+                <div class="page-heading">
+
+
+                    <div>
+
+                        <p class="eyebrow">
+                            INSIGHTS
+                        </p>
+
+                        <h2>
+                            Analytics
+                        </h2>
+
+                        <p>
+                            Understand how your job search
+                            is progressing.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="analytics-grid">
+
+
+                    <div class="panel analytics-main">
+
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Application Breakdown
+                                </h3>
+
+                                <p>
+                                    Status distribution
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="analytics-row">
+
+                            <div class="analytics-label">
+
+                                <span class="dot blue-dot"></span>
+
+                                Applied
+
+                            </div>
+
+                            <strong id="analyticsApplied">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="analytics-row">
+
+                            <div class="analytics-label">
+
+                                <span class="dot orange-dot"></span>
+
+                                Interviews
+
+                            </div>
+
+                            <strong id="analyticsInterview">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="analytics-row">
+
+                            <div class="analytics-label">
+
+                                <span class="dot green-dot"></span>
+
+                                Selected
+
+                            </div>
+
+                            <strong id="analyticsSelected">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="analytics-row">
+
+                            <div class="analytics-label">
+
+                                <span class="dot red-dot"></span>
+
+                                Rejected
+
+                            </div>
+
+                            <strong id="analyticsRejected">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="panel">
+
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Success Rate
+                                </h3>
+
+                                <p>
+                                    Selected vs total
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="analytics-rate">
+
+                            <strong id="analyticsSuccessRate">
+                                0%
+                            </strong>
+
+                            <span>
+                                Overall selection rate
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="panel full-panel">
+
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Search Performance
+                                </h3>
+
+                                <p>
+                                    Key metrics from your applications
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="metric-grid">
+
+
+                            <div class="mini-metric">
+
+                                <span>
+                                    Total
+                                </span>
+
+                                <strong id="analyticsTotal">
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                            <div class="mini-metric">
+
+                                <span>
+                                    Interview Rate
+                                </span>
+
+                                <strong id="interviewRate">
+                                    0%
+                                </strong>
+
+                            </div>
+
+
+                            <div class="mini-metric">
+
+                                <span>
+                                    Selection Rate
+                                </span>
+
+                                <strong id="selectionRate">
+                                    0%
+                                </strong>
+
+                            </div>
+
+
+                            <div class="mini-metric">
+
+                                <span>
+                                    Rejection Rate
+                                </span>
+
+                                <strong id="rejectionRate">
+                                    0%
+                                </strong>
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =========================
+                 SETTINGS PAGE
+            ========================== -->
+
+            <section
+                id="settingsPage"
+                class="page">
+
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            ACCOUNT
+                        </p>
+
+                        <h2>
+                            Settings
+                        </h2>
+
+                        <p>
+                            Manage your account, preferences and data.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="settings-grid">
+
+
+                    <!-- PROFILE -->
+
+                    <div class="panel">
+
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Profile
+                                </h3>
+
+                                <p>
+                                    Your JobTrack account information.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="profile-summary">
+
+
+                            <div class="large-avatar">
+                                U
+                            </div>
+
+
+                            <div>
+
+                                <strong id="profileEmail">
+                                    User
+                                </strong>
+
+                                <span>
+                                    JobTrack member
+                                </span>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="setting-item">
+
+                            <div>
+
+                                <strong>
+                                    Email Address
+                                </strong>
+
+                                <span id="settingsEmail">
+                                    -
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="setting-item">
+
+                            <div>
+
+                                <strong>
+                                    Member Since
+                                </strong>
+
+                                <span id="memberSince">
+                                    -
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="setting-item">
+
+                            <div>
+
+                                <strong>
+                                    User ID
+                                </strong>
+
+                                <span
+                                    id="settingsUserId"
+                                    class="user-id-text">
+
+                                    -
+
+                                </span>
+
+                            </div>
+
+
+                            <button
+                                id="copyUserIdButton"
+                                class="secondary-button">
+
+                                Copy
+
+                            </button>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- APPEARANCE -->
+
+                    <div class="panel">
+
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Appearance
+                                </h3>
+
+                                <p>
+                                    Customize your workspace.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="setting-item">
+
+                            <div>
+
+                                <strong>
+                                    Theme
+                                </strong>
+
+                                <span>
+                                    Switch between light and dark mode.
+                                </span>
+
+                            </div>
+
+
+                            <button
+                                id="settingsThemeButton"
+                                class="secondary-button">
+
+                                Toggle Theme
+
+                            </button>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- DATA & PRIVACY -->
+
+                    <div class="panel">
+
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Data & Privacy
+                                </h3>
+
+                                <p>
+                                    Manage your application data.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="setting-item">
+
+                            <div>
+
+                                <strong>
+                                    Export Applications
+                                </strong>
+
+                                <span>
+                                    Download all applications as a CSV file.
+                                </span>
+
+                            </div>
+
+
+                            <button
+                                id="settingsExportButton"
+                                class="secondary-button">
+
+                                Export CSV
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="setting-item danger-item">
+
+                            <div>
+
+                                <strong>
+                                    Delete All Applications
+                                </strong>
+
+                                <span>
+                                    Permanently remove your application records.
+                                </span>
+
+                            </div>
+
+
+                            <button
+                                id="deleteAllButton"
+                                class="danger-button">
+
+                                Delete All
+
+                            </button>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- ACCOUNT -->
+
+                    <div class="panel">
+
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Account
+                                </h3>
+
+                                <p>
+                                    Manage your account security and session.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="setting-item">
+
+
+                            <div>
+
+                                <strong>
+                                    Change Password
+                                </strong>
+
+                                <span>
+                                    Update your account password.
+                                </span>
+
+                            </div>
+
+
+                            <button
+                                id="changePasswordButton"
+                                class="secondary-button">
+
+                                Change Password
+
+                            </button>
+
+
+                        </div>
+
+
+                        <div class="setting-item">
+
+
+                            <div>
+
+                                <strong>
+                                    Logout
+                                </strong>
+
+                                <span>
+                                    Sign out from this device.
+                                </span>
+
+                            </div>
+
+
+                            <button
+                                id="settingsLogoutButton"
+                                class="danger-button">
+
+                                Logout
+
+                            </button>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+
+    <!-- SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
